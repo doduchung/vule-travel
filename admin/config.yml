@@ -2,7 +2,7 @@ backend:
   name: github
   repo: doduchung/vule-travel   # THAY bằng tên GitHub của bạn
   branch: main
-  name: github, repo: doduchung/vule-travel, branch: main, base_url: https://sveltia-cms-auth.webdulichvule.workers.dev.
+  name: github, repo: doduchung/vule-travel, branch: main, base_url: https://sveltia-cms-auth.webdulichvule.workers.dev
 
 media_folder: images/uploads
 public_folder: /images/uploads
