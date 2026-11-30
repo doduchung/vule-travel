@@ -55,7 +55,7 @@ h2{font-size:clamp(26px,4.5vw,38px);line-height:1.2;margin-bottom:10px;color:var
 .vbtn.on i{background:var(--orange)}
 .spots{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
 .card{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff;cursor:pointer;text-align:left;font:inherit;padding:0;display:flex;flex-direction:column}
-.card .ph{height:130px;display:grid;place-items:center;font-size:44px}
+.card .ph{height:130px;display:grid;place-items:center;font-size:44px;overflow:hidden}.card .ph img{width:100%;height:100%;object-fit:cover}
 .card div.t{padding:14px 16px 18px}
 .card h3{font-size:18px;color:var(--forest)}
 .card p{font-size:15px;color:#51625a}
@@ -116,10 +116,10 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 </svg></div>
 
 <div class="stats"><div class="wrap">
-<div><b data-n="5">0</b><span>thôn</span></div>
-<div><b data-n="7">0</b><span>điểm du lịch</span></div>
-<div><b data-n="2">0</b><span>di tích quốc gia</span></div>
-<div><b data-n="2">0</b><span>điểm du lịch sinh thái được tỉnh công nhận (2018)</span></div>
+<div><b id="n1">0</b><span>thôn</span></div>
+<div><b id="n2">0</b><span>điểm du lịch</span></div>
+<div><b id="n3" data-n="2">0</b><span id="l3">di tích quốc gia</span></div>
+<div><b id="n4" data-n="2">0</b><span id="l4">điểm du lịch sinh thái được tỉnh công nhận (2018)</span></div>
 </div></div>
 
 <section id="ban-do"><div class="wrap">
@@ -169,32 +169,7 @@ const G=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent
 const villages=[
 {n:"Thôn Thống Nhất",x:110,y:150},{n:"Thôn Vũ Lâm",x:230,y:90},{n:"Thôn Kha Hạ",x:400,y:120},
 {n:"Thôn Hoan Trung",x:170,y:270},{n:"Thôn Hương Cốc",x:370,y:260}];
-const spots=[
-{v:0,name:"Hang Khuôn Bồng",tag:"Hang động",ic:"🦇",bg:"#2a6a55",sum:"Hang nhũ đá hoang sơ, thông với hang Phượng Hoàng (Thái Nguyên).",
- maps:G("Hang Khuôn Bồng, Vũ Lễ, Bắc Sơn, Lạng Sơn"),src:"crystal bay",
- body:["Hang Khuôn Bồng được ví như “cung điện dưới lòng đất”. Đường vào hang đi qua vách núi đá vôi và ruộng bậc thang xanh mướt. Bên trong có những vòm hang cao, nhũ đá hình voi, sư tử, hoa đá, thác nước hóa đá.","Điểm đặc biệt là hang thông với hang Phượng Hoàng của Thái Nguyên, tạo thành hệ thống hang liên hoàn qua hai tỉnh, rất hợp với du khách thích trekking."],
- tips:["Thời điểm tốt nhất: mùa khô, từ tháng 10 đến tháng 4.","Mang giày bám tốt, đèn pin đội đầu và pin dự phòng, mũ bảo hiểm, găng tay, nước uống.","Bắt buộc thuê người dân địa phương dẫn đường."]},
-{v:1,name:"Di tích Khuổi Nọi",tag:"Di tích đặc biệt quốc gia",ic:"🏞️",bg:"#3f6b3a",sum:"Nơi thành lập Đội Cứu quốc quân I ngày 23/2/1941.",
- maps:G("Di tích Khuổi Nọi, Vũ Lễ, Bắc Sơn, Lạng Sơn"),src:"Báo Lạng Sơn",
- body:["Khuổi Nọi nằm giữa rừng Tam Tấu, là căn cứ bí mật của du kích Bắc Sơn. Ngày 23/2/1941, Đội Cứu quốc quân Bắc Sơn gồm 32 cán bộ, chiến sĩ làm lễ thành lập tại đây, là lực lượng vũ trang đầu tiên do Đảng trực tiếp tổ chức và lãnh đạo.","Di tích là 1 trong 12 điểm của khu di tích khởi nghĩa Bắc Sơn, xếp hạng di tích quốc gia năm 1992 và di tích đặc biệt quốc gia năm 2016. Hiện có chốt canh, khu lán trại phục dựng, bia đá ghi tên 32 chiến sĩ, bãi đỗ xe và đường bê tông vào tận khu trung tâm.","Khuổi Nọi là 1 trong 39 điểm du lịch cấp tỉnh của Lạng Sơn, phù hợp cho tour về nguồn và hoạt động giáo dục truyền thống."],
- tips:["Từ quốc lộ 1B, theo đường 241 Ngả Hai đi Gia Hòa khoảng 2 km, rẽ vào thôn Vũ Lâm, rồi đi ngược suối Khuổi Nọi khoảng 2 km."]},
-{v:2,name:"Hang Dơi",tag:"Di tích khảo cổ quốc gia",ic:"🏺",bg:"#6b5a3a",sum:"Di tích khảo cổ văn hóa Bắc Sơn, niên đại 7.000 đến 10.000 năm.",
- maps:"https://www.google.com/maps/search/?api=1&query=21.79389,106.16306",src:"Báo Lạng Sơn",
- body:["Hang Dơi là hang mái đá rộng khoảng 150 m², sâu khoảng 12 m, nơi trú ngụ của nhiều dơi. Hai đợt khai quật (1984–1985 và 2021) thu được hơn 600 hiện vật của văn hóa Bắc Sơn như rìu mài lưỡi, công cụ đá, gốm, dấu vết mộ táng.","Các nhà khảo cổ xác định niên đại từ 10.000 đến 7.000 năm trước. Người dân thôn Kha Hạ tự giữ gìn di tích, nên hang còn nguyên trạng."],
- tips:["Từ nhà văn hóa thôn Kha Hạ đến hang khoảng 1,5 km đường mòn, đi khó khi trời mưa.","Từ ngã ba Quang Tiến (gần UBND xã) rẽ đường tỉnh 241 hướng đông khoảng 2,5 km, rồi rẽ đường liên thôn vào Kha Hạ.","Hang chưa có trên Google Maps, nút chỉ đường dùng tọa độ 21°47′38″B 106°09′47″Đ."]},
-{v:3,name:"Suối Mỏ Mắm",tag:"Du lịch sinh thái",ic:"💧",bg:"#2a7f7a",sum:"Suối nước trong chảy ra từ hang Keng Tao, điểm sinh thái công nhận năm 2018.",
- maps:"https://maps.app.goo.gl/jmFfw3k9HiSn9nUKA",src:"Báo Lạng Sơn",
- body:["Điểm du lịch sinh thái Suối Mỏ Mắm ở thôn Hoan Trung được UBND tỉnh công nhận năm 2018. Cây cối xanh mát, nước trong vắt chảy ra từ hang Keng Tao tạo nên cảnh thơ mộng, hoang sơ.","Cuối tuần, du khách trong và ngoài tỉnh đến trải nghiệm, nghỉ dưỡng và thưởng thức sản vật địa phương."],tips:[]},
-{v:3,name:"Hang Keng Tao",tag:"Hang động",ic:"💎",bg:"#1d5240",sum:"Hang nước có hệ nhũ đá thuộc hàng đẹp nhất miền Bắc.",
- maps:"https://maps.app.goo.gl/evd5VooeJAwbgFJJ9",src:"Báo Lạng Sơn",
- body:["Hang Keng Tao là một phần của khu du lịch suối Mỏ Mắm, cách thị trấn Bắc Sơn khoảng 25 km. Hang nước tự nhiên có nhũ đá còn nguyên vẻ hoang sơ, suối trong chảy xuyên qua.","Năm 1940, chiến sĩ du kích Bắc Sơn Dương Quốc Vinh chọn nơi này làm chỗ hoạt động cách mạng bí mật."],tips:[]},
-{v:4,name:"Bắc Sơn Hoa",tag:"Sinh thái và trải nghiệm",ic:"🌸",bg:"#b0568a",sum:"Vườn hoa 5,3 ha, bể bơi, nghỉ dưỡng và khu trưng bày hiện vật cổ.",
- maps:"https://maps.app.goo.gl/MPK53zzkeFxg5sLj6",src:"Tổng hợp",
- body:["Điểm du lịch rộng 5,3 ha, cách quốc lộ 1B 300 m và cách thị trấn Bắc Sơn 21 km. Có khu trồng hoa, cây cảnh, bể bơi, ăn uống, mua sắm, giải trí, nghỉ dưỡng và khu trải nghiệm cho học sinh.","Điểm nhấn là khu trưng bày nông cụ truyền thống, trang sức cổ và hiện vật văn hóa Gò Mun, Mai Pha, Bắc Sơn do chủ điểm sưu tầm từ năm 2002."],tips:[]},
-{v:4,name:"Vườn quýt Hang Hú",tag:"Du lịch sinh thái",ic:"🍊",bg:"#e8850c",sum:"Thung lũng giữa núi đá, quýt chín vàng cuối tháng 11.",
- maps:"https://maps.app.goo.gl/myaXv9gTNukRM8DW9",src:"Báo Lạng Sơn",
- body:["Vườn quýt Hang Hú cách thị trấn Bắc Sơn khoảng 21 km và cách thành phố Lạng Sơn 96 km theo quốc lộ 1B, được tỉnh công nhận là điểm du lịch sinh thái năm 2018.","Trong vườn có nhà sàn, bể bơi, 3 phòng, 6 chòi nghỉ trên vách núi, cầu lên đỉnh với 300 m lan can an toàn. Cuối tháng 11 dương lịch, du khách được thưởng thức quýt chín."],tips:[]}
-];
+let spots=[];
 let posts=[];
 let COUNTDOWN_TO="2027-11-25T00:00:00"; /* sửa trong trang /admin, mục Thông tin chung */
 
@@ -203,20 +178,26 @@ const $=id=>document.getElementById(id);
 const dlg=$("dlg");let cur=-1;
 const svg=$("svgmap"),vl=$("vlist");
 villages.forEach((v,i)=>{
- const cnt=spots.filter(s=>s.v===i).length;
  svg.insertAdjacentHTML("beforeend",`<g class="pin" data-i="${i}" tabindex="0" role="button" aria-label="${v.n}"><circle cx="${v.x}" cy="${v.y}" r="18"/><text x="${v.x}" y="${v.y+5}">${i+1}</text><text class="nm" x="${v.x}" y="${v.y+38}">${v.n}</text></g>`);
- vl.insertAdjacentHTML("beforeend",`<button class="vbtn" data-i="${i}"><i>${i+1}</i><span><b>${v.n}</b><small>${cnt} điểm du lịch</small></span></button>`);
+ vl.insertAdjacentHTML("beforeend",`<button class="vbtn" data-i="${i}"><i>${i+1}</i><span><b>${v.n}</b><small id="vc${i}"></small></span></button>`);
 });
 function pick(i){cur=i;document.querySelectorAll(".pin,.vbtn").forEach(e=>e.classList.toggle("on",+e.dataset.i===i));
- document.querySelectorAll(".card").forEach(c=>c.style.display=(i<0||+c.dataset.v===i)?"":"none");}
+ document.querySelectorAll("#spots .card").forEach(c=>c.style.display=(i<0||+c.dataset.v===i)?"":"none");}
 document.querySelectorAll(".pin,.vbtn").forEach(e=>{e.onclick=()=>{pick(+e.dataset.i);$("diem-den").scrollIntoView()};e.onkeydown=k=>{if(k.key==="Enter")e.onclick()}});
 const sp=$("spots");
-spots.forEach((s,i)=>sp.insertAdjacentHTML("beforeend",`<button class="card" data-v="${s.v}" data-s="${i}"><div class="ph" style="background:${s.bg}">${s.ic}</div><div class="t"><span class="tag">${villages[s.v].n} · ${s.tag}</span><h3>${s.name}</h3><p>${s.sum}</p></div></button>`));
 sp.insertAdjacentHTML("beforebegin",'<p style="margin-bottom:14px"><button class="btn" style="padding:8px 18px;font-size:14px" onclick="pick(-1)">Hiện tất cả điểm</button></p>');
-sp.onclick=e=>{const c=e.target.closest(".card");if(!c)return;const s=spots[c.dataset.s];
- $("dh").style.background=s.bg;$("dh").style.height="150px";$("dh").textContent=s.ic;
- $("db").innerHTML=`<span class="tag">${villages[s.v].n} · ${s.tag}</span><h3>${s.name}</h3>`+s.body.map(p=>`<p>${p}</p>`).join("")+(s.tips.length?"<p><b>Cách đi và lưu ý</b></p><ul>"+s.tips.map(t=>`<li>${t}</li>`).join("")+"</ul>":"")+`<p style="margin-top:18px"><a class="btn" target="_blank" rel="noopener" href="${s.maps}">Chỉ đường Google Maps</a></p><p class="src">Nguồn: ${s.src}</p>`;
- dlg.showModal();};
+function setStat(k,n,label){const el=$("n"+k);if(!el||isNaN(n))return;el.dataset.n=n;if(label)$("l"+k).textContent=label;io.observe(el)}
+function renderSpots(){
+ sp.innerHTML=spots.map((s,i)=>{const vi=villages.findIndex(v=>v.n===s.village);
+  return `<button class="card" data-v="${vi}" data-s="${i}"><div class="ph" style="background:${esc(s.color||"#1d5240")}">${s.image?`<img src="${esc(s.image)}" alt="" loading="lazy">`:esc(s.icon||"📍")}</div><div class="t"><span class="tag">${esc(s.village)} · ${esc(s.tag)}</span><h3>${esc(s.name)}</h3><p>${esc(s.summary)}</p></div></button>`}).join("");
+ villages.forEach((v,i)=>{$("vc"+i).textContent=spots.filter(s=>s.village===v.n).length+" điểm du lịch"});
+ setStat(1,villages.length);setStat(2,spots.length)}
+sp.onclick=e=>{const c=e.target.closest(".card");if(!c)return;const s=spots[c.dataset.s],tips=(s.tips||[]).filter(Boolean);
+ $("dh").style.background=s.color||"#1d5240";$("dh").style.height="150px";
+ $("dh").innerHTML=s.image?`<img src="${esc(s.image)}" alt="${esc(s.name)}">`:esc(s.icon||"📍");
+ $("db").innerHTML=`<span class="tag">${esc(s.village)} · ${esc(s.tag)}</span><h3>${esc(s.name)}</h3>`+paras(s.body)+(tips.length?"<p><b>Cách đi và lưu ý</b></p><ul>"+tips.map(t=>`<li>${esc(t)}</li>`).join("")+"</ul>":"")+(s.maps?`<p style="margin-top:18px"><a class="btn" target="_blank" rel="noopener" href="${esc(s.maps)}">Chỉ đường Google Maps</a></p>`:"")+(s.source?`<p class="src">Nguồn: ${esc(s.source)}</p>`:"");
+ dlg.showModal()};
+fetch("content/spots.json").then(r=>r.json()).then(d=>{spots=d.spots||[];renderSpots()}).catch(()=>renderSpots());
 dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
 const esc=t=>String(t||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const paras=t=>esc(t).split(/\n\s*\n/).map(p=>"<p>"+p.replace(/\n/g,"<br>")+"</p>").join("");
@@ -235,7 +216,8 @@ fetch("content/site.json").then(r=>r.json()).then(c=>{
  if(c.facebook)$("ffb").href=c.facebook;
  if(c.countdown_title)$("cdt").textContent=c.countdown_title;
  if(c.countdown_note)$("cds").textContent=c.countdown_note;
- if(c.countdown_date)COUNTDOWN_TO=c.countdown_date}).catch(()=>{});
+ if(c.countdown_date)COUNTDOWN_TO=c.countdown_date;
+ [3,4].forEach(k=>{if(c["stat"+k+"_value"])setStat(k,+c["stat"+k+"_value"],c["stat"+k+"_label"])})}).catch(()=>{});
 /* menu điện thoại */
 $("burger").onclick=()=>{const o=$("nav").classList.toggle("open");$("burger").setAttribute("aria-expanded",o)};
 $("nav").onclick=()=>$("nav").classList.remove("open");

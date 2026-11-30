@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: doduchung/vule-travel   # THAY bằng tên GitHub của bạn
+  repo: doduchung/vule-travel
   branch: main
   base_url: https://sveltia-cms-auth.webdulichvule.workers.dev
 
@@ -26,6 +26,31 @@ collections:
               - { label: Ngày đăng, name: date, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD" }
               - { label: Ảnh (không bắt buộc), name: image, widget: image, required: false }
               - { label: Nội dung (cách một dòng trống để xuống đoạn), name: body, widget: text }
+  - name: spots
+    label: Điểm du lịch
+    files:
+      - name: spots
+        label: Danh sách điểm du lịch
+        file: content/spots.json
+        format: json
+        fields:
+          - label: Điểm du lịch
+            name: spots
+            widget: list
+            label_singular: điểm du lịch
+            summary: "{{fields.name}} - {{fields.village}}"
+            fields:
+              - { label: Tên điểm, name: name, widget: string }
+              - { label: Thôn, name: village, widget: select, options: [Thôn Thống Nhất, Thôn Vũ Lâm, Thôn Kha Hạ, Thôn Hoan Trung, Thôn Hương Cốc] }
+              - { label: Loại hình (ví dụ Hang động), name: tag, widget: string }
+              - { label: Ảnh đại diện, name: image, widget: image, required: false }
+              - { label: Biểu tượng emoji (dùng khi chưa có ảnh), name: icon, widget: string, required: false, default: "📍" }
+              - { label: Màu nền (dùng khi chưa có ảnh), name: color, widget: color, required: false, default: "#1d5240" }
+              - { label: Tóm tắt một câu, name: summary, widget: string }
+              - { label: Giới thiệu (cách một dòng trống để xuống đoạn), name: body, widget: text }
+              - { label: Cách đi và lưu ý, name: tips, widget: list, required: false, field: { label: Ý, name: tip, widget: string } }
+              - { label: Link Google Maps, name: maps, widget: string, required: false }
+              - { label: Nguồn, name: source, widget: string, required: false }
   - name: settings
     label: Thông tin chung
     files:
@@ -40,3 +65,7 @@ collections:
           - { label: Tiêu đề đếm ngược, name: countdown_title, widget: string }
           - { label: Ghi chú đếm ngược, name: countdown_note, widget: string }
           - { label: Ngày đếm ngược đến, name: countdown_date, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD" }
+          - { label: Số liệu 3 - con số, name: stat3_value, widget: string, required: false }
+          - { label: Số liệu 3 - tên, name: stat3_label, widget: string, required: false }
+          - { label: Số liệu 4 - con số, name: stat4_value, widget: string, required: false }
+          - { label: Số liệu 4 - tên, name: stat4_label, widget: string, required: false }
