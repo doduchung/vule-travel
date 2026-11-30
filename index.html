@@ -74,7 +74,7 @@ footer{background:#0d2a20;color:#cfe0d6;padding:40px 0;font-size:15px}
 footer a{color:#fff}
 #float{position:fixed;right:16px;bottom:16px;z-index:30;display:flex;flex-direction:column;gap:10px}
 #float a{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3);font-size:14px}
-dialog{border:0;border-radius:var(--r);padding:0;width:min(720px,94vw);max-height:90vh}
+dialog{border:0;border-radius:var(--r);padding:0;width:min(720px,94vw);max-height:90vh;margin:auto}
 dialog::backdrop{background:rgba(0,0,0,.6)}
 .dh{height:150px;display:grid;place-items:center;font-size:64px}
 .db{padding:22px 24px 26px;overflow:auto;max-height:calc(90vh - 150px)}
@@ -142,24 +142,24 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 
 <section id="tin-tuc"><div class="wrap">
 <h2>Tin tức và bài viết</h2>
-<p class="lead">Cán bộ xã đăng bài mới tại trang quản trị. Hai bài dưới đây chỉ là mẫu để xem bố cục.</p>
+<p class="lead">Tin mới nhất và các bài viết về du lịch Vũ Lễ.</p>
 <div class="news" id="news"></div>
 </div></section>
 
 <section class="count"><div class="wrap">
-<h2>Mùa quýt Hang Hú</h2>
-<p>Quýt chín vàng vào cuối tháng 11 dương lịch.</p>
+<h2 id="cdt">Mùa quýt Hang Hú</h2>
+<p id="cds">Quýt chín vàng vào cuối tháng 11 dương lịch.</p>
 <div class="cd" id="cd"></div>
 </div></section>
 </main>
 
 <footer id="lien-he"><div class="wrap">
 <h2 style="color:#fff">Liên hệ</h2>
-<p>UBND xã Vũ Lễ, tỉnh Lạng Sơn<br>Điện thoại: <a href="tel:0900000000">0900 000 000</a> (thay số thật) · Zalo: <a href="https://zalo.me/0900000000">0900 000 000</a><br>Facebook: <a href="https://facebook.com/">thay đường dẫn trang của xã</a></p>
+<p>UBND xã Vũ Lễ, tỉnh Lạng Sơn<br>Điện thoại: <a id="ftel" href="tel:0900000000">0900 000 000</a> · Zalo: <a id="fzalo" href="https://zalo.me/0900000000">0900 000 000</a><br>Facebook: <a id="ffb" href="https://facebook.com/">Trang Facebook của xã</a></p>
 <p style="margin-top:16px;font-size:13px">© Xã Vũ Lễ. Nội dung giới thiệu được tổng hợp từ Báo Lạng Sơn và các nguồn khác.</p>
 </div></footer>
 
-<div id="float"><a href="tel:0900000000" style="background:var(--orange)" aria-label="Gọi điện">Gọi</a><a href="https://zalo.me/0900000000" style="background:#0068ff" aria-label="Zalo">Zalo</a></div>
+<div id="float"><a id="gtel" href="tel:0900000000" style="background:var(--orange)" aria-label="Gọi điện">Gọi</a><a id="gzalo" href="https://zalo.me/0900000000" style="background:#0068ff" aria-label="Zalo">Zalo</a></div>
 
 <dialog id="dlg"><button class="x" aria-label="Đóng" onclick="dlg.close()">×</button><div class="dh" id="dh"></div><div class="db" id="db"></div></dialog>
 
@@ -195,9 +195,8 @@ const spots=[
  maps:"https://maps.app.goo.gl/myaXv9gTNukRM8DW9",src:"Báo Lạng Sơn",
  body:["Vườn quýt Hang Hú cách thị trấn Bắc Sơn khoảng 21 km và cách thành phố Lạng Sơn 96 km theo quốc lộ 1B, được tỉnh công nhận là điểm du lịch sinh thái năm 2018.","Trong vườn có nhà sàn, bể bơi, 3 phòng, 6 chòi nghỉ trên vách núi, cầu lên đỉnh với 300 m lan can an toàn. Cuối tháng 11 dương lịch, du khách được thưởng thức quýt chín."],tips:[]}
 ];
-const posts=[{d:"2026-11-27",t:"Bài viết mẫu: Mùa quýt Hang Hú",s:"Đây là bài mẫu. Cán bộ xã sẽ thay bằng bài thật qua trang quản trị."},
-{d:"2026-11-20",t:"Bài viết mẫu: Thông báo lễ hội",s:"Đây là bài mẫu thứ hai để xem bố cục tin tức."}];
-const COUNTDOWN_TO="2027-11-25T00:00:00"; /* sửa ngày lễ hội/mùa quýt tại đây */
+let posts=[];
+let COUNTDOWN_TO="2027-11-25T00:00:00"; /* sửa trong trang /admin, mục Thông tin chung */
 
 /* ====== MÃ GIAO DIỆN ====== */
 const $=id=>document.getElementById(id);
@@ -215,11 +214,28 @@ const sp=$("spots");
 spots.forEach((s,i)=>sp.insertAdjacentHTML("beforeend",`<button class="card" data-v="${s.v}" data-s="${i}"><div class="ph" style="background:${s.bg}">${s.ic}</div><div class="t"><span class="tag">${villages[s.v].n} · ${s.tag}</span><h3>${s.name}</h3><p>${s.sum}</p></div></button>`));
 sp.insertAdjacentHTML("beforebegin",'<p style="margin-bottom:14px"><button class="btn" style="padding:8px 18px;font-size:14px" onclick="pick(-1)">Hiện tất cả điểm</button></p>');
 sp.onclick=e=>{const c=e.target.closest(".card");if(!c)return;const s=spots[c.dataset.s];
- $("dh").style.background=s.bg;$("dh").textContent=s.ic;
+ $("dh").style.background=s.bg;$("dh").style.height="150px";$("dh").textContent=s.ic;
  $("db").innerHTML=`<span class="tag">${villages[s.v].n} · ${s.tag}</span><h3>${s.name}</h3>`+s.body.map(p=>`<p>${p}</p>`).join("")+(s.tips.length?"<p><b>Cách đi và lưu ý</b></p><ul>"+s.tips.map(t=>`<li>${t}</li>`).join("")+"</ul>":"")+`<p style="margin-top:18px"><a class="btn" target="_blank" rel="noopener" href="${s.maps}">Chỉ đường Google Maps</a></p><p class="src">Nguồn: ${s.src}</p>`;
  dlg.showModal();};
 dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
-$("news").innerHTML=posts.map(p=>`<article class="post"><time>${new Date(p.d).toLocaleDateString("vi-VN")}</time><h3>${p.t}</h3><p>${p.s}</p></article>`).join("");
+const esc=t=>String(t||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const paras=t=>esc(t).split(/\n\s*\n/).map(p=>"<p>"+p.replace(/\n/g,"<br>")+"</p>").join("");
+const fmt=d=>isNaN(new Date(d))?"":new Date(d).toLocaleDateString("vi-VN");
+function renderNews(){const n=$("news");
+ if(!posts.length){n.innerHTML="<p>Chưa có bài viết nào.</p>";return}
+ n.innerHTML=posts.map((p,i)=>`<button class="post card" data-p="${i}" style="padding:0;text-align:left;font:inherit">${p.image?`<img src="${esc(p.image)}" alt="" loading="lazy" style="width:100%;height:150px;object-fit:cover">`:""}<div class="t"><time>${fmt(p.date)}</time><h3>${esc(p.title)}</h3><p>${esc((p.body||"").slice(0,110))}${(p.body||"").length>110?"…":""}</p></div></button>`).join("")}
+$("news").onclick=e=>{const c=e.target.closest("[data-p]");if(!c)return;const p=posts[c.dataset.p];
+ $("dh").style.background="#1d5240";$("dh").innerHTML=p.image?`<img src="${esc(p.image)}" alt="" style="width:100%;height:100%;object-fit:cover">`:"";
+ $("dh").style.height=p.image?"220px":"60px";
+ $("db").innerHTML=`<span class="tag">${fmt(p.date)}</span><h3>${esc(p.title)}</h3>${paras(p.body)}`;dlg.showModal()};
+fetch("content/news.json").then(r=>r.json()).then(d=>{posts=(d.posts||[]).sort((a,b)=>new Date(b.date)-new Date(a.date));renderNews()}).catch(()=>renderNews());
+fetch("content/site.json").then(r=>r.json()).then(c=>{
+ if(c.phone){const t="tel:"+c.phone.replace(/\s/g,"");["ftel","gtel"].forEach(i=>$(i).href=t);$("ftel").textContent=c.phone}
+ if(c.zalo){const z="https://zalo.me/"+c.zalo.replace(/\s/g,"");["fzalo","gzalo"].forEach(i=>$(i).href=z);$("fzalo").textContent=c.zalo}
+ if(c.facebook)$("ffb").href=c.facebook;
+ if(c.countdown_title)$("cdt").textContent=c.countdown_title;
+ if(c.countdown_note)$("cds").textContent=c.countdown_note;
+ if(c.countdown_date)COUNTDOWN_TO=c.countdown_date}).catch(()=>{});
 /* menu điện thoại */
 $("burger").onclick=()=>{const o=$("nav").classList.toggle("open");$("burger").setAttribute("aria-expanded",o)};
 $("nav").onclick=()=>$("nav").classList.remove("open");

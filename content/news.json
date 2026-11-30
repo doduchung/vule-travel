@@ -1,0 +1,14 @@
+{
+  "posts": [
+    {
+      "title": "Bài viết mẫu: Mùa quýt Hang Hú",
+      "date": "2026-11-27",
+      "body": "Đây là bài viết mẫu. Cán bộ xã sẽ xóa bài này và đăng bài thật qua trang quản trị.\n\nMỗi đoạn cách nhau một dòng trống sẽ thành một đoạn văn."
+    },
+    {
+      "title": "Bài viết mẫu: Thông báo lễ hội",
+      "date": "2026-11-20",
+      "body": "Đây là bài mẫu thứ hai để xem bố cục tin tức."
+    }
+  ]
+}

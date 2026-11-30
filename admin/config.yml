@@ -1,0 +1,41 @@
+backend:
+  name: github
+  repo: doduchung/vule-travel   # THAY bằng tên GitHub của bạn
+  branch: main
+
+media_folder: images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: news
+    label: Tin tức
+    files:
+      - name: news
+        label: Danh sách bài viết
+        file: content/news.json
+        format: json
+        fields:
+          - label: Bài viết
+            name: posts
+            widget: list
+            label_singular: bài viết
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Tiêu đề, name: title, widget: string }
+              - { label: Ngày đăng, name: date, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD" }
+              - { label: Ảnh (không bắt buộc), name: image, widget: image, required: false }
+              - { label: Nội dung (cách một dòng trống để xuống đoạn), name: body, widget: text }
+  - name: settings
+    label: Thông tin chung
+    files:
+      - name: site
+        label: Liên hệ và đếm ngược
+        file: content/site.json
+        format: json
+        fields:
+          - { label: Số điện thoại, name: phone, widget: string }
+          - { label: Số Zalo, name: zalo, widget: string }
+          - { label: Đường dẫn Facebook, name: facebook, widget: string }
+          - { label: Tiêu đề đếm ngược, name: countdown_title, widget: string }
+          - { label: Ghi chú đếm ngược, name: countdown_note, widget: string }
+          - { label: Ngày đếm ngược đến, name: countdown_date, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD" }
