@@ -105,6 +105,17 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .dots button{width:30px;height:30px;border:0;background:none;cursor:pointer;position:relative}
 .dots button:after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:rgba(255,255,255,.5)}
 .dots button.on:after{background:var(--orange);width:14px;height:14px;margin:-7px}
+.eyebrow{display:none}
+@media(min-width:761px){
+.hero{padding-top:170px}
+.hero .wrap{text-align:center}
+.hero h1{max-width:15em;margin:0 auto;font-size:clamp(44px,4.8vw,78px);line-height:1.12;text-wrap:balance;text-shadow:0 3px 24px rgba(0,0,0,.6)}
+.hero p{max-width:36em;margin:22px auto 34px;font-size:21px;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.hero .btn{padding:15px 34px;font-size:17px;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.hero .btn.ghost{background:rgba(255,255,255,.14);backdrop-filter:blur(4px);margin-left:12px}
+.slides:after{background:radial-gradient(ellipse at 50% 45%,rgba(8,26,20,.6) 0%,rgba(8,26,20,.35) 55%,rgba(8,26,20,.2) 100%),linear-gradient(180deg,rgba(8,26,20,.45) 0%,rgba(8,26,20,.1) 50%,rgba(8,26,20,.7) 100%)}
+.eyebrow{display:inline-block;margin-bottom:18px;padding:6px 16px;border:1px solid rgba(255,255,255,.55);border-radius:99px;font-size:14px;font-weight:700;letter-spacing:.18em;color:#fff;background:rgba(0,0,0,.2);backdrop-filter:blur(4px)}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -117,6 +128,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 
 <main id="top">
 <div class="hero"><div class="slides" id="slides" aria-hidden="true"></div><div class="wrap">
+<div class="eyebrow">XÃ VŨ LỄ · LẠNG SƠN</div>
 <h1>Vũ Lễ: núi đá, hang động và dấu xưa Bắc Sơn</h1>
 <p>Xã Vũ Lễ, tỉnh Lạng Sơn có hang động nhũ đá, di tích khởi nghĩa Bắc Sơn, suối trong và vườn quýt chín vàng cuối tháng 11.</p>
 <a class="btn" href="#ban-do">Xem bản đồ du lịch</a><a class="btn ghost" href="#diem-den">Các điểm đến</a>
