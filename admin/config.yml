@@ -69,3 +69,4 @@ collections:
           - { label: Số liệu 3 - tên, name: stat3_label, widget: string, required: false }
           - { label: Số liệu 4 - con số, name: stat4_value, widget: string, required: false }
           - { label: Số liệu 4 - tên, name: stat4_label, widget: string, required: false }
+          - { label: Ảnh banner đầu trang (nên 3 đến 6 ảnh ngang), name: banner, widget: list, required: false, field: { label: Ảnh, name: image, widget: image } }
