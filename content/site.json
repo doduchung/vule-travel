@@ -4,5 +4,14 @@
   "facebook": "https://facebook.com/",
   "countdown_title": "Mùa quýt Hang Hú",
   "countdown_note": "Quýt chín vàng vào cuối tháng 11 dương lịch.",
-  "countdown_date": "2027-11-25"
+  "countdown_date": "2027-11-25",
+  "stat3_value": "",
+  "stat3_label": "",
+  "stat4_value": "",
+  "stat4_label": "",
+  "banner": [
+    "/images/uploads/main.jpg",
+    "/images/uploads/a5bdce0773234f5ca135f08367c3bc50.jpg",
+    "/images/uploads/chi-lang14-16-19-26.jpg"
+  ]
 }
